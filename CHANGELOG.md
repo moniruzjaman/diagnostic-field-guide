@@ -81,6 +81,7 @@ Dates below are the Bangla edition release dates. The original book
   buttons auto-hide in installed/standalone mode (`appinstalled` handled too).
 - 🍎 **iOS fallback** — on iPhone/iPad (no install-prompt event) the button opens a
   Bangla Add-to-Home-Screen guide (Share ⬆️ → "Add to Home Screen"), dismissable.
+
 ## v2.0.0 — 2026-11-23
 
 - 🧪 **Field Diagnostic Workbench** — a new Bangla-first, offline-capable guided case workflow linked from the ebook home and footer.
@@ -124,7 +125,7 @@ Dates below are the Bangla edition release dates. The original book
   stored in `localStorage` (`pwdfg.bookmarks.v1`).
 - 📧 **Feedback reaches the author** — per-chapter "লেখককে পাঠান" button and a
   "লেখকে ইমেল করুন" button in settings open a pre-filled mail to
-  **mithun.hstu@gmail.com** (rating, comment, app version included); the JSON
+  **<mithun.hstu@gmail.com>** (rating, comment, app version included); the JSON
   export stays as a second channel. Dashboard footer got an email link too.
 - 🔍 **Search-engine requirements completed** — added `robots.txt` and
   `sitemap.xml`; verified already-present essentials (Bangla `<html lang>`,

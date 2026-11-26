@@ -113,12 +113,12 @@ All rights, authorship and credit belong to the source organisation.
 ## Source work
 
 | | |
-|---|---|
+| --- | --- |
 | **Title** | Plantwise Diagnostic Field Guide — A tool to diagnose crop problems and make recommendations for their management |
 | **Compiled by** | Phil Taylor |
 | **Publisher** | CABI (CAB International), Nosworthy Way, Wallingford, Oxfordshire OX10 8DE, UK — on behalf of **Plantwise** |
 | **Year / ISBN** | 2015 · ISBN-13: 978 1 78064 676 3 |
-| **Websites** | [www.plantwise.org](https://www.plantwise.org) · [www.cabi.org](https://www.cabi.org) · plantwise@cabi.org |
+| **Websites** | [www.plantwise.org](https://www.plantwise.org) · [www.cabi.org](https://www.cabi.org) · <plantwise@cabi.org> |
 | **Production editor** | Tracy Head, CABI |
 | **Line drawings (Table 2)** | Robert Reeder, CABI |
 
