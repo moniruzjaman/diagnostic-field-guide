@@ -1022,6 +1022,10 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           ফিল্টার রিসেট
         </button>
+        <button type="button" class="btn btn-primary" onclick="startQuiz()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14l2-2l-2-2m12 4l-4-4m0 0l4-4m-12 4l4 4"/><circle cx="3.5" cy="3.5" r="1.5"/></svg>
+          স্যাম্পল quiz
+        </button>
       </div>
 
       <div class="field-group">
@@ -3722,6 +3726,117 @@
           <p class="card-text">খাদ্য উপাদান অভাব - পাতার coloring_change</p>
           <p class="muted">কারণ: খাদ্য উপাদান অভাব (Nutrient deficiency)</p>
         </div>
+<!-- Quiz Feature -->
+<div id="quiz-container" class="empty-state" style="padding: var(--space-xl) var(--space-lg); text-align: center; display: none; grid-auto-rows: minmax(120px, auto);">
+  <div class="quiz-question" style="font-size: 1.2rem; margin-bottom: var(--space-md);"></div>
+  <div class="quiz-options" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); margin-bottom: var(--space-md);"></div>
+  <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()" style="margin-top: var(--space-sm);">পরবর্তী</button>
+  <button type="button" class="btn btn-secondary" onclick="resetQuiz()">ন_RESET</button>
+</div>
+
+<script>
+/* Quiz Data - Table 5 Chapter 4 Diseases */
+const quizData = [
+  { id: 'wilt', question: 'পাতা আওড়া রোগের.primary কাসেন্সন What is the primary cause of Wilt?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 0, image: '🟘' },
+  { id: 'leaf-spot', question: 'পাতা দাগের.primary কাসেন্সন What is the primary cause of Leaf Spot?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 0, image: '🟢' },
+  { id: 'mosaic', question: 'মোজাইক রোগের.primary কাসেন্সন What is the primary cause of Mosaic?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 2, image: '🟦' },
+  { id: 'canker', question: 'ক্যান্সার রোগের.primary কাসেন্সন What is the primary cause of Canker?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 1, image: '🟧' },
+  { id: 'wbroom', question: 'ব্রুট Broses রোগের.primary কাসেন্সন What is the primary cause of Witches\\' Broom?', options: ['Fusarium fungus', 'Bacterial infection', 'Phytoplasma', 'Nutrient deficiency'], answer: 2, image: '🔴' },
+  { id: 'nutrient', question: 'পুষ্টি ঘাটতি রোগের.primary কাসেন্সন What is the primary cause of Nutrient Deficiency?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 3, image: '🟨' }
+];
+
+let currentQuestionIndex = 0;
+let score = 0;
+
+function startQuiz() {
+  currentQuestionIndex = 0;
+  score = 0;
+  showQuizQuestion();
+  document.getElementById('quiz-container').style.display = 'block';
+}
+
+function showQuizQuestion() {
+  if (currentQuestionIndex >= quizData.length) {
+    endQuiz();
+    return;
+  }
+  
+  const data = quizData[currentQuestionIndex];
+  const quizQuestion = document.querySelector('.quiz-question');
+  const quizOptions = document.querySelector('.quiz-options');
+  
+  quizQuestion.innerHTML = `${data.image} ${data.question.replace('What is the primary cause of ', '').replace('What is the primary cause of ', '')}`;
+  
+  quizOptions.innerHTML = '';
+  data.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary w-full mb-2';
+    btn.onclick = () => checkAnswer(i, data.answer);
+    btn.textContent = opt;
+    quizOptions.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected, correct) {
+  const isCorrect = selected === correct;
+  if (isCorrect) score++;
+  
+  // Highlight the selected option
+  const options = document.querySelectorAll('.quiz-options button');
+  options.forEach((opt, i) => {
+    if (i === correct) opt.style.background = 'var(--primary)';
+    if (i === selected && i !== correct) opt.style.background = 'var(--error-container)';
+  });
+  
+  // Move to next after short delay
+  setTimeout(() => {
+    if (currentQuestionIndex < quizData.length - 1) {
+      currentQuestionIndex++;
+      showQuizQuestion();
+    } else {
+      endQuiz();
+    }
+  }, 1500);
+}
+
+function nextQuizQuestion() {
+  if (currentQuestionIndex < quizData.length - 1) {
+    currentQuestionIndex++;
+    showQuizQuestion();
+  } else {
+    endQuiz();
+  }
+}
+
+function endQuiz() {
+  document.getElementById('quiz-container').style.display = 'none';
+  const quizQuestion = document.querySelector('.quiz-question');
+  const quizOptions = document.querySelector('.quiz-options');
+  quizQuestion.innerHTML = `🏆 Quiz Complete! Score: ${score}/${quizData.length}`;
+  quizOptions.innerHTML = '';
+  
+  const restartBtn = document.createElement('button');
+  restartBtn.className = 'btn btn-primary';
+  restartBtn.onclick = startQuiz;
+  restartBtn.textContent = 'প্র书局 দেখুন';
+  quizOptions.appendChild(restartBtn);
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-container').style.display = 'none';
+  currentQuestionIndex = 0;
+  score = 0;
+}
+</script>
+
+<footer class="source-footer">
+  <div>
+    © 2025 মিনিম্যাক্স ফসল disease guide. wszystkich権利保留。
+  </div>
+  <div>
+   based on Plantwise Field Diagnostic Guide methodology
+  </div>
+</footer>
       </div>
     </div>
   </div>
