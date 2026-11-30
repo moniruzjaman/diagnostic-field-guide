@@ -867,9 +867,91 @@
         });
     }
 
+    // ── Interactive Quiz (ch8) ─────────────────────────────────
+    function initInteractiveQuiz() {
+        const quizzes = $$('details.quiz');
+        if (!quizzes.length) return;
+
+        const firstQuiz = quizzes[0];
+        const board = document.createElement('div');
+        board.className = 'quiz-scoreboard';
+        board.innerHTML = `<span class="quiz-score-text">স্ব-পরীক্ষা: ০ / ${quizzes.length} উত্তরিত · সঠিক: ০</span><button type="button" class="quiz-reset-btn">রিসেট</button>`;
+        firstQuiz.parentNode.insertBefore(board, firstQuiz);
+
+        let answered = 0;
+        let correct = 0;
+
+        const updateBoard = () => {
+            board.querySelector('.quiz-score-text').textContent =
+                `স্ব-পরীক্ষা: ${answered} / ${quizzes.length} উত্তরিত · সঠিক: ${correct}`;
+        };
+
+        const extractAnswer = (qansEl) => {
+            const b = qansEl?.querySelector('b');
+            if (!b) return '';
+            return b.textContent.replace(/^সঠিক উত্তর:\s*/, '').trim();
+        };
+
+        quizzes.forEach((quiz) => {
+            const qans = quiz.querySelector('.qans');
+            const opts = Array.from(quiz.querySelectorAll('.qopt'));
+            if (!qans || !opts.length) return;
+
+            const expected = extractAnswer(qans);
+            qans.classList.add('is-hidden');
+
+            opts.forEach((opt) => {
+                opt.setAttribute('role', 'button');
+                opt.setAttribute('tabindex', '0');
+
+                const choose = () => {
+                    if (quiz.dataset.answered === '1') return;
+                    quiz.dataset.answered = '1';
+                    answered++;
+
+                    const picked = opt.textContent.trim();
+                    const isMatch = expected && (picked === expected || expected.includes(picked) || picked.includes(expected));
+                    if (isMatch) {
+                        opt.classList.add('is-correct');
+                        correct++;
+                    } else {
+                        opt.classList.add('is-wrong');
+                        const rightOpt = opts.find((o) => {
+                            const t = o.textContent.trim();
+                            return expected && (t === expected || expected.includes(t) || t.includes(expected));
+                        });
+                        if (rightOpt) rightOpt.classList.add('is-correct');
+                    }
+                    qans.classList.remove('is-hidden');
+                    updateBoard();
+                };
+
+                opt.addEventListener('click', choose);
+                opt.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        choose();
+                    }
+                });
+            });
+        });
+
+        board.querySelector('.quiz-reset-btn').addEventListener('click', () => {
+            answered = 0;
+            correct = 0;
+            quizzes.forEach((quiz) => {
+                delete quiz.dataset.answered;
+                quiz.querySelector('.qans')?.classList.add('is-hidden');
+                quiz.querySelectorAll('.qopt').forEach((o) => o.classList.remove('is-correct', 'is-wrong'));
+            });
+            updateBoard();
+        });
+    }
+
     // ── Init ───────────────────────────────────────────────────
     function init() {
         renderBook();
+        initInteractiveQuiz();
         renderToc();
         applySettings();
         wireEvents();

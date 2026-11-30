@@ -21,21 +21,21 @@
       "id": "ch3",
       "numLabel": "অধ্যায় ৩",
       "title": "কীট শনাক্তকরণের তাৎক্ষণিক সূচি",
-      "subtitle": "উপসর্গ ও লক্ষণ মিলিয়ে দ্রুত সম্ভাব্য原因 খুঁজুন",
+      "subtitle": "উপসর্গ ও লক্ষণ মিলিয়ে দ্রুত সম্ভাব্য কারণ খুঁজুন",
       "topic": "Immediate pest identification key"
     },
     {
       "id": "ch4",
       "numLabel": "অধ্যায় ৪",
-      "title": "প্রধান উপসর্গ ও তাদের-cause",
-      "subtitle": "১০টি উপসর্গ গোষ্ঠী — причиγγROUP অনুযায়ী বিস্তারিত ও ছবিসহ",
+      "title": "প্রধান উপসর্গ ও তাদের কারণ",
+      "subtitle": "১০টি উপসর্গ গোষ্ঠী — কারণগোষ্ঠী অনুযায়ী বিস্তারিত ও ছবিসহ",
       "topic": "Major symptoms and their causes"
     },
     {
       "id": "ch5",
       "numLabel": "অধ্যায় ৫",
       "title": "বিভ্রান্তির সম্ভাব্য উৎস",
-      "subtitle": "কোন কারণে-সহ-সহগুলো ফেলে দিতে হবে এবং কীভাবে আলাদা করবেন",
+      "subtitle": "কোন কারণ-জোড়া গুলিয়ে ফেলা হয় এবং কীভাবে আলাদা করবেন",
       "topic": "Potential sources of confusion"
     },
     {
@@ -55,8 +55,8 @@
     {
       "id": "ch8",
       "numLabel": "অধ্যায় ৮",
-      "title": "পরীক্ষা প্রস্তুতি — মূল-cause শনাক্তকরণ",
-      "subtitle": "CABI Academy CPD সার্টিফিকেশন · ম্যাপহেন্ট ছবি · ড্রিল · স্ব-পরীক্ষা",
+      "title": "পরীক্ষা প্রস্তুতি — মূল কারণ শনাক্তকরণ",
+      "subtitle": "CABI Academy CPD সার্টিফিকেশন · বিভাগহীন ছবি · ড্রিল · স্ব-পরীক্ষা",
       "topic": "Exam preparation - main cause identification"
     },
     {

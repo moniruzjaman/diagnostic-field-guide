@@ -84,7 +84,7 @@ Pages চালু করতে: **GitHub → Settings → Pages → Branch: `ma
 
 ## কাঠামো
 
-```
+```text
 index.html            অ্যাপ শেল + মেটাডেটা (OG/Twitter কার্ড)
 field-diagnosis.html   v2.0 মাঠ রোগনির্ণয় ওয়ার্কবেঞ্চ
 css/field-diagnosis.css  ওয়ার্কবেঞ্চের রেসপনসিভ স্টাইল
@@ -104,7 +104,7 @@ og-image.py           1200×630 সোশ্যাল প্রিভিউ জ�
 
 ---
 
-# Credits & Licence (English)
+## Credits & Licence (English)
 
 This repository is a **Bangla translation of the CABI Plantwise Diagnostic Field Guide**,
 published here **free of charge, strictly for educational and non-commercial use**.

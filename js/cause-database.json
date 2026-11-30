@@ -223,6 +223,107 @@
       "season_bn": "শীতকাল (নভেম্বর–মার্চ)"
     },
     {
+      "id": "banana",
+      "name_bn": "কলা",
+      "icon": "🍌",
+      "description_bn": "বারোমাসি ফল। পানামা উইল্ট, সিগাটোকা পাতার দাগ, কাণ্ড ছিদ্রকারী উইভিল ও বানচি-টপ ভাইরাস সাধারণ।",
+      "common_symptoms": [
+        "spots",
+        "yellow",
+        "wilting",
+        "stunting",
+        "holes"
+      ],
+      "likely_causes": [
+        "fungal",
+        "viral",
+        "pest",
+        "nutrition"
+      ],
+      "season_bn": "সারা বছর"
+    },
+    {
+      "id": "mango",
+      "name_bn": "আম",
+      "icon": "🥭",
+      "description_bn": "বাংলাদেশের প্রধান মৌসুমি ফল। অ্যানথ্রাকনোজ, ডগা মরা, হপার ও মিলিবাগ বেশি দেখা যায়।",
+      "common_symptoms": [
+        "spots",
+        "dieback",
+        "rot",
+        "curling",
+        "powder"
+      ],
+      "likely_causes": [
+        "fungal",
+        "pest",
+        "bacterial",
+        "nutrition"
+      ],
+      "season_bn": "গ্রীষ্ম ও বর্ষা (জানুয়ারি–আগস্ট)"
+    },
+    {
+      "id": "mustard",
+      "name_bn": "সরিষা",
+      "icon": "🌼",
+      "description_bn": "রবি মৌসুমের প্রধান তেল ফসল। অল্টারনারিয়া ব্লাইট, জাব পোকা (এফিড) ও বোরন/সালফার ঘাটতি সাধারণ।",
+      "common_symptoms": [
+        "spots",
+        "yellow",
+        "curling",
+        "powder",
+        "stunting"
+      ],
+      "likely_causes": [
+        "fungal",
+        "pest",
+        "nutrition",
+        "weather"
+      ],
+      "season_bn": "শীতকাল (অক্টোবর–ফেব্রুয়ারি)"
+    },
+    {
+      "id": "maize",
+      "name_bn": "ভুট্টা",
+      "icon": "🌽",
+      "description_bn": "রবি ও খরিপ ফসল। ফল আর্মিওয়ার্ম, পাতার ঝলসা, কাণ্ড পচা ও ফসফরাস/জিংক ঘাটতি দেখা যায়।",
+      "common_symptoms": [
+        "holes",
+        "spots",
+        "rot",
+        "yellow",
+        "stunting"
+      ],
+      "likely_causes": [
+        "pest",
+        "fungal",
+        "nutrition",
+        "water"
+      ],
+      "season_bn": "রবি ও খরিপ-১"
+    },
+    {
+      "id": "cucurbits",
+      "name_bn": "লাউ / কুমড়ো জাতীয়",
+      "icon": "🎃",
+      "description_bn": "কুমড়ো, শসা, করলা, লাউ। পাউডারি/ডাউনি মিলডিউ, ফল মাছি, রেড পাম্পকিন বিটল ও মোজাইক ভাইরাস সাধারণ।",
+      "common_symptoms": [
+        "powder",
+        "mosaic",
+        "curling",
+        "holes",
+        "spots",
+        "rot"
+      ],
+      "likely_causes": [
+        "fungal",
+        "viral",
+        "pest",
+        "nutrition"
+      ],
+      "season_bn": "সারা বছর (রবি ও গ্রীষ্ম)"
+    },
+    {
       "id": "other",
       "name_bn": "অন্যান্য ফসল",
       "icon": "🌱",
@@ -421,6 +522,41 @@
       "cause": "fungal",
       "confidence": "medium",
       "reason_bn": "সাদা গুঁড়ার আস্তরণ ও আর্দ্রতা—ছত্রাকজনিত রোগ।"
+    },
+    {
+      "id": "mosaic+stunting+viral",
+      "symptoms": [
+        "mosaic",
+        "stunting"
+      ],
+      "parts": [
+        "new"
+      ],
+      "cause": "viral",
+      "confidence": "high",
+      "reason_bn": "কচি পাতায় মোজাইক ছোপ ও গাছ খর্বাকৃতি—ভাইরাস বা ফাইটোপ্লাজমার প্রবল ইঙ্গিত (বাহক পোকা খুঁজুন)।"
+    },
+    {
+      "id": "margin+uniform+nutrition",
+      "symptoms": [
+        "margin"
+      ],
+      "distribution": "uniform",
+      "cause": "nutrition",
+      "confidence": "medium",
+      "reason_bn": "জমিজুড়ে সমানভাবে পাতার কিনারা পোড়া—পটাশিয়াম ঘাটতি বা লবণাক্ততা/খরা চাপ যাচাই করুন।"
+    },
+    {
+      "id": "curling+new+pest_or_viral",
+      "symptoms": [
+        "curling"
+      ],
+      "parts": [
+        "new"
+      ],
+      "cause": "pest",
+      "confidence": "medium",
+      "reason_bn": "কচি পাতা কুঁকড়ানো—প্রথমে পাতার নিচে ১০× লেন্সে মাইট, থ্রিপস বা এফিড পরীক্ষা করুন; পোকা না পেলে ভাইরাস ভাবুন।"
     }
   ]
 }

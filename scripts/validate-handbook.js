@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const ROOT = "/workspace/app";
+const ROOT = path.resolve(__dirname, "..");
 const errors = [];
 let warnings = 0;
 
