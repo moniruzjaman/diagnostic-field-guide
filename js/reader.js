@@ -867,6 +867,178 @@
         });
     }
 
+    // ── Chapter Learning Objectives & Downloadable Summaries (ch3–ch9) ──
+    const CHAPTER_LEARNING_DATA = {
+        ch3: {
+            objective: 'সারণি ১–৫ ব্যবহার করে মাঠেই দ্রুত কীট-মাইট ও জীবাণুজনিত উপসর্গের সম্ভাব্য কারণগোষ্ঠী চিহ্নিত করা।',
+            keyLearnings: [
+                'সারণি ১ ও ২-এর সাহায্যে পোকার আকার, ডানা ও দেহ-গঠন দেখে সঠিক পোকাগোষ্ঠী চেনা।',
+                'সারণি ৩-এর মাধ্যমে ১০টি উপসর্গ গোষ্ঠী থেকে সম্ভাব্য জৈব ও অজৈব কারণগোষ্ঠী সংক্ষিপ্ত করা।',
+                'সারণি ৪ ও ৫ ব্যবহার করে ১২টি খনিজ পুষ্টি ঘাটতির লক্ষণ পাতার বয়সভেদে আলাদা করা।'
+            ],
+            summary: [
+                'তাৎক্ষণিক সূচি রোগনির্ণয়ের প্রথম ধাপ—এটি সম্ভাব্য কারণগোষ্ঠী সংক্ষিপ্ত করে, চূড়ান্ত নির্ণয় নয়।',
+                'পোকা বা মাইট শনাক্তে ১০× ম্যাগনিফাইং লেন্স ও রেখাচিত্র (সারণি ২) ব্যবহার করুন।',
+                'পুষ্টি ঘাটতি বনাম রোগ আলাদা করতে লক্ষণ পুরোনো না কচি পাতায় শুরু হয়েছে তা দেখুন।'
+            ]
+        },
+        ch4: {
+            objective: '১০টি প্রধান উপসর্গ গোষ্ঠীর বিস্তারিত বিবরণ ও ছবি দেখে নির্দিষ্ট কারণগোষ্ঠী নিশ্চিত করা।',
+            keyLearnings: [
+                'লিফ স্পট, ব্লাইট, উইল্ট, রট, মোজাইক, গল ও বিকৃতির মতো ১০টি উপসর্গ গোষ্ঠীর বৈশিষ্ট্য বোঝা।',
+                'ছত্রাক, ব্যাকটেরিয়া, ভাইরাস, ফাইটোপ্লাজমা, নেমাটোড ও পোকামাকড়ের মূল পার্থক্য ছবিসহ শেখা।',
+                'পানি-নিষ্কাশন পরীক্ষা (bacterial streaming) ও কাণ্ড চিরে দেখার মতো মাঠপরীক্ষা প্রয়োগ করা।'
+            ],
+            summary: [
+                'প্রতিটি উপসর্গ একাধিক কারণগোষ্ঠী থেকে হতে পারে—তাই একটি লক্ষণ দেখে সিদ্ধান্ত নেবেন না।',
+                'মাঠপরীক্ষা (যেমন: কাণ্ড কেটে বাদামি দাগ বা পানিতে ব্যাকটেরিয়ার কষ দেখা) নির্ভুলতা বাড়ায়।',
+                'সম্ভাব্য কারণগোষ্ঠী চিহ্নিত হলে অধ্যায় ৫-এ বিভ্রান্তির উৎস যাচাই করুন।'
+            ]
+        },
+        ch5: {
+            objective: 'সারণি ৬ ও তুলনামূলক ছবির মাধ্যমে দেখতে একই রকম কিন্তু ভিন্ন কারণের সমস্যা আলাদা করা।',
+            keyLearnings: [
+                'লাল (বিভ্রান্তি সম্ভাব্য), বেগুনি (সম্ভব) ও নীল (অসম্ভাব্য) রঙ-কোডের অর্থ ও ব্যবহার জানা।',
+                'মোজাইক ভাইরাস বনাম পুষ্টি ঘাটতি, এবং ফাইটোপ্লাজমা বনাম মাকড়ের বিকৃতি আলাদা করা।',
+                'অজৈব চাপ (খরা, হার্বিসাইড, পুষ্টি) কীভাবে জৈব রোগের মতো দেখায় তা চিহ্নিত করা।'
+            ],
+            summary: [
+                'ভুল রোগনির্ণয় এড়াতে চূড়ান্ত সিদ্ধান্তের আগে সারণি ৬ দিয়ে সম্ভাব্য বিভ্রান্তি জোড়া মিলিয়ে নিন।',
+                'কালো ঝুল ছত্রাক (সুটি মোল্ড) সরাসরি রোগ নয়—এটি রসচোষা পোকার মধুরসের ওপর জন্মায়।',
+                'ক্ষেতজুড়ে সমমিত বা একযোগে ক্ষতি হলে অজৈব কারণ (মাটি, পানি, আবহাওয়া, স্প্রে) আগে ভাবুন।'
+            ]
+        },
+        ch6: {
+            objective: 'রোগনির্ণয়ের পর BIG ৫ মানদণ্ড ও সমন্বিত বালাই ব্যবস্থাপনা (IPM) মেনে নিরাপদ সুপারিশ প্রণয়ন করা।',
+            keyLearnings: [
+                'BIG ৫ মানদণ্ড: অর্থনৈতিক, কার্যকর, নিরাপদ, ব্যবহারযোগ্য ও স্থানীয়ভাবে প্রাপ্য সমাধান বাছাই।',
+                'IPM পিরামিড অনুসারে অ-রাসায়নিক (সাংস্কৃতিক, যান্ত্রিক, জৈবিক) পদ্ধতিকে অগ্রাধিকার দেওয়া।',
+                'সবুজ, হলুদ ও লাল তালিকা অনুযায়ী ঝুঁকিপূর্ণ কীটনাশক পরিহার করে নিরাপদ পরামর্শ দেওয়া।'
+            ],
+            summary: [
+                'সঠিক সুপারিশের জন্য শুধু বালাই চেনা নয়, তার জীবনচক্র ও সচলতা জানা জরুরি।',
+                'কখনো কখনো ক্ষতির মাত্রা অর্থনৈতিক সীমার (ETL) নিচে থাকলে "কোনো ব্যবস্থা না নেওয়াই" সেরা সুপারিশ।',
+                'রাসায়নিক দমনের আগে সর্বদা স্থানীয় কৃষি সম্প্রসারণ নির্দেশিকা ও লাল তালিকা যাচাই করুন।'
+            ]
+        },
+        ch7: {
+            objective: 'ফসলের বৈজ্ঞানিক নাম, Plantwise কীটনাশক লাল তালিকা, শব্দকোষ ও চিত্র-শব্দকোষ দ্রুত রেফারেন্স হিসেবে ব্যবহার করা।',
+            keyLearnings: [
+                'পরিশিষ্ট ১ থেকে ১২০+ ফসলের বাংলা ও বৈজ্ঞানিক নাম খুঁজে বের করা।',
+                'পরিশিষ্ট ২ ও ৩-এ নিষিদ্ধ ও উচ্চ-ঝুঁকিপূর্ণ কীটনাশকের লাল তালিকা যাচাই করা।',
+                'পরিশিষ্ট ৫-এর ১০৮টি চিত্র-শব্দকোষ ছবির মাধ্যমে রোগ ও উপসর্গ দ্রুত মিলিয়ে দেখা।'
+            ],
+            summary: [
+                'যেকোনো পরামর্শ দেওয়ার আগে পরিশিষ্ট ৩-এর লাল তালিকা থেকে নিষিদ্ধ রাসায়নিক বাদ দিন।',
+                'পরিশিষ্ট ৫-এর চিত্র-শব্দকোষ আলাদাভাবে handbook.html-এও ফিল্টার ও প্রিন্ট করা যায়।',
+                'মাঠের রিপোর্টিংয়ে পরিশিষ্ট ১-এর প্রমিত ফসলের নাম ব্যবহার করুন।'
+            ]
+        },
+        ch8: {
+            objective: 'CABI Academy CPD পরীক্ষার ধাঁচে "বাদ দিয়ে নিশ্চিত করা" যুক্তি ও স্ব-পরীক্ষার মাধ্যমে প্রস্তুতি যাচাই করা।',
+            keyLearnings: [
+                'পরীক্ষায় শুধু উপসর্গের বিভাগ নয়, সুনির্দিষ্ট মূল কারণগোষ্ঠী বলার কৌশল রপ্ত করা।',
+                '৬-প্রশ্নের সার্বজনীন ড্রিল ব্যবহার করে যেকোনো অচেনা ছবির কারণ বিশ্লেষণ করা।',
+                'ইন্টার‍্যাক্টিভ স্ব-পরীক্ষায় ভুল-সঠিক যাচাই করে দুর্বল অধ্যায় চিহ্নিত করা।'
+            ],
+            summary: [
+                'প্রথমে অসম্ভব কারণগুলো বাদ দিন (Elimination), তারপর প্রমাণ মিলিয়ে নিশ্চিত করুন (Confirmation)।',
+                'রোগ ত্রিভুজ (পোষক + জীবাণু + অনুকূল পরিবেশ) ও ETL/IPM ধারণা পরীক্ষায় নিয়মিত আসে।',
+                'স্ব-পরীক্ষায় পূর্ণ স্কোর না আসা পর্যন্ত বিভ্রান্তিকর জোড়া (অধ্যায় ৫) বারবার অনুশীলন করুন।'
+            ]
+        },
+        ch9: {
+            objective: '৭ দিনের মাস্টারি প্ল্যান, স্পেসড রিপিটিশন ও বিশেষজ্ঞের ৫ অভ্যাসের মাধ্যমে বইটি স্থায়ীভাবে আয়ত্ত করা।',
+            keyLearnings: [
+                'তিন ধাপের রুটিন (দ্রুত নজর → গভীর পাঠ → মাঠে প্রয়োগ) অনুসরণ করে পড়ার অভ্যাস গড়া।',
+                '১ / ৩ / ৭ দিনের স্পেসড রিপিটিশন চক্রে গুরুত্বপূর্ণ সারণি ও ছবি মনে রাখা।',
+                'বিশেষজ্ঞ প্লান্ট ডাক্তারের ৫টি ক্লিনিক্যাল যুক্তি-অভ্যাস দৈনন্দিন কাজে প্রয়োগ করা।'
+            ],
+            summary: [
+                'একদিনে পুরো বই মুখস্থ না করে ৭ দিনে ভাগ করে প্রতিদিন নির্দিষ্ট অধ্যায় ও সারণি অনুশীলন করুন।',
+                'মাঠের প্রতিটি কেস ড্যাশবোর্ড বা ফিল্ড ওয়ার্কবেঞ্চে নোট করলে শেখা দ্রুত স্থায়ী হয়।',
+                'সন্দেহ থাকলে অনুমান না করে অধ্যায় ৫ ও বিশেষজ্ঞ ডিরেক্টরির সহায়তা নিন।'
+            ]
+        }
+    };
+
+    function initChapterLearningCards() {
+        const completedKey = 'pwdfg-completed-chapters';
+        let completed = [];
+        try { completed = JSON.parse(localStorage.getItem(completedKey) || '[]'); } catch {}
+        const completedSet = new Set(Array.isArray(completed) ? completed : []);
+
+        Object.entries(CHAPTER_LEARNING_DATA).forEach(([chId, info]) => {
+            const body = document.getElementById(`body-${chId}`);
+            const chObj = EBOOK_CONTENT.chapters.find((c) => c.id === chId);
+            if (!body || !chObj) return;
+
+            const intro = document.createElement('div');
+            intro.className = 'chapter-intro-box';
+            intro.innerHTML = `
+                <div class="cl-head">🎯 অধ্যায়ের লক্ষ্য ও মূল শিক্ষণীয়</div>
+                <p class="cl-obj"><b>লক্ষ্য:</b> ${info.objective}</p>
+                <ul class="cl-list">${info.keyLearnings.map((item) => `<li>${item}</li>`).join('')}</ul>
+            `;
+            body.insertBefore(intro, body.firstChild);
+
+            const isDone = completedSet.has(chId);
+            const summaryBox = document.createElement('div');
+            summaryBox.className = 'chapter-summary-box';
+            summaryBox.innerHTML = `
+                <div class="cl-head">📋 অধ্যায় সারসংক্ষেপ ও ডাউনলোড</div>
+                <ul class="cl-list">${info.summary.map((item) => `<li>${item}</li>`).join('')}</ul>
+                <div class="cl-actions">
+                    <button type="button" class="cl-btn cl-btn-primary" data-dl-summary="${chId}">⬇️ সারসংক্ষেপ ডাউনলোড (.txt)</button>
+                    <button type="button" class="cl-btn" data-print-summary="${chId}">🖨️ প্রিন্ট / PDF</button>
+                    <button type="button" class="cl-btn cl-btn-done${isDone ? ' is-done' : ''}" data-done-ch="${chId}">${isDone ? '✓ সম্পন্ন হয়েছে' : '○ অধ্যায় সম্পন্ন চিহ্নিত করুন'}</button>
+                </div>
+            `;
+            body.appendChild(summaryBox);
+
+            summaryBox.querySelector(`[data-dl-summary="${chId}"]`).addEventListener('click', () => {
+                const lines = [
+                    `উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড — ${chObj.numLabel}: ${chObj.title}`,
+                    `============================================================`,
+                    ``,
+                    `অধ্যায়ের লক্ষ্য:`,
+                    info.objective,
+                    ``,
+                    `মূল শিক্ষণীয়:`,
+                    ...info.keyLearnings.map((x, i) => `${i + 1}. ${x}`),
+                    ``,
+                    `সারসংক্ষেপ:`,
+                    ...info.summary.map((x, i) => `- ${x}`),
+                    ``,
+                    `উৎস: CABI Plantwise Diagnostic Field Guide (Bangla Edition, CC BY-NC)`
+                ].join('\n');
+                const blob = new Blob(['\uFEFF' + lines], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `plantwise-${chId}-summary.txt`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+
+            summaryBox.querySelector(`[data-print-summary="${chId}"]`).addEventListener('click', () => {
+                window.print();
+            });
+
+            const doneBtn = summaryBox.querySelector(`[data-done-ch="${chId}"]`);
+            doneBtn.addEventListener('click', () => {
+                if (completedSet.has(chId)) completedSet.delete(chId);
+                else completedSet.add(chId);
+                try { localStorage.setItem(completedKey, JSON.stringify([...completedSet])); } catch {}
+                const nowDone = completedSet.has(chId);
+                doneBtn.classList.toggle('is-done', nowDone);
+                doneBtn.textContent = nowDone ? '✓ সম্পন্ন হয়েছে' : '○ অধ্যায় সম্পন্ন চিহ্নিত করুন';
+            });
+        });
+    }
+
     // ── Interactive Quiz (ch8) ─────────────────────────────────
     function initInteractiveQuiz() {
         const quizzes = $$('details.quiz');
@@ -951,6 +1123,7 @@
     // ── Init ───────────────────────────────────────────────────
     function init() {
         renderBook();
+        initChapterLearningCards();
         initInteractiveQuiz();
         renderToc();
         applySettings();

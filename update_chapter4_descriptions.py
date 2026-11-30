@@ -13,20 +13,71 @@ HANDBOOK = ROOT / "handbook.html"
 
 # Bangla descriptions for chapter 4 fungi symptoms
 # Maps image reference (data-lb or alt) to Bangla descriptions
-CHAP4_DESCRIPTIONS = {
+CHAP4_DESCRIPTIONS: Dict[str, Dict[str, str]] = {
     # Fusarium wilt images
     "p025_48": {
-        "alt": "কেলের上方 Fusarium 윌্ট। এই প্যাথোজেনের সাথে সম্পর্কিত একটি সাধারণ উপসর্গとして অভ্যন্তরীণ বর্ণহীনতা লক্ষ্য করুন।",
+        "alt": "কেলের上方 Fusarium 윌्ट। এই প্যাথোজেনের সাথে সম্পর্কিত একটি সাধারণ উপসর্গとして অভ্যন্তরীণ বর্ণহীনতা লক্ষ্য করুন।",
         "ph_crop": "🌾 কেলা",
         "ph_desc": "পাতার ত্বক ফেটে বের হওয়া লালচে-বাদামী গুঁড়ো পাউডারের মতো উরেডিনিওস্পোর পাস্টুলস। কাণ্ডটি কেটে ভিতরে বর্ণ পরিবর্তন দেখতে পান, নিশ্চিত করে দেখুন যে আপনি একটি সুস্থ উদ্ভিডটের সাথে তুলনা করছেন।"
     },
     "p025_49": {
-        "alt": "বট্রিওসফেরিয়ার ডাইব্যাক (ডগা মরা রোগ) — ডাল বা গাছের একদম শীর্ষভাগ থেকে শুকিয়ে নিচের কাষ্ঠল অংশের kierunku মরে আসা। (ছত্রাকজনিত) — দৃশ্য 2/4",
+        "alt": "বট্রিওসফেরিয়ার ডাইব্যাক (ডগা মরা রোগ) — ডাল বা গাছের একদম শীর্ষভাগ থেকে শুকিয়ে নিচের কাষ্ঠল অংশের দিকে মরে আসা। (ছত্রাকজনিত) — দৃশ্য 2/4",
         "ph_crop": "🌾 অ্যাভোকাডো, লেবু ও আম",
         "ph_desc": "ডাল বা গাছের একদম শীর্ষভাগ থেকে শুকিয়ে নিচের কাষ্ঠল অংশের kierunku মরে আসা।"
     },
     # Add more as needed
 }
+
+def _extract_field(card_html: str, pattern: str) -> Optional[str]:
+    """Extract a field from a ph-card article using regex pattern."""
+    match = re.search(pattern, card_html, re.DOTALL)
+    return match.group(1).strip() if match else None
+
+
+def _find_matching_description(alt_text: str, crop_text: str) -> Optional[Tuple[str, Dict[str, str]]]:
+    """Find the matching Bangla description for a given image."""
+    for img_ref, desc in CHAP4_DESCRIPTIONS.items():
+        if img_ref in alt_text or img_ref in crop_text:
+            return img_ref, desc
+    return None
+
+
+def _is_wilt_disease(alt_text: str) -> bool:
+    """Check if the alt text indicates a wilt disease."""
+    alt_lower = alt_text.lower()
+    wilt_keywords = {"wilt", "wilting"}
+    return any(keyword in alt_lower for keyword in wilt_keywords)
+
+
+def _is_fusarium_wilt(alt_text: str) -> bool:
+    """Check if the alt text indicates Fusarium wilt."""
+    alt_lower = alt_text.lower()
+    return "fusarium" in alt_lower and "wilt" in alt_lower
+
+
+def _is_verticillium_wilt(alt_text: str) -> bool:
+    """Check if the alt text indicates Verticillium wilt."""
+    alt_lower = alt_text.lower()
+    return "verticillium" in alt_lower
+
+
+def _has_english_content(text: str) -> bool:
+    """Check if text contains significant English content."""
+    if not text:
+        return False
+    english_indicators = ["fungus", "rot", "spot", "powder", "symptom"]
+    text_lower = text.lower()
+    return any(word in text_lower for word in english_indicators)
+
+
+def _has_english_plant_pathology_keywords(text: str) -> bool:
+    """Check if text contains English plant pathology keywords."""
+    if not text:
+        return False
+    english_keywords = ["fungus", "rot", "spot", "powder", "symptom"]
+    text_lower = text.lower()
+    return any(keyword in text_lower for keyword in english_keywords)
+
 
 def update_descriptions(content: str) -> str:
     """Update ph-crop and ph-desc fields with Bangla descriptions for chapter 4."""
@@ -51,36 +102,60 @@ def update_descriptions(content: str) -> str:
         
         # Determine if this is a chapter 4 fungi image
         # Check for wilt-related content
-        is_wilt = "wilting" in alt_text.lower() or "wilt" in alt_text.lower() or " Fusarium" in alt_text or "Verticillium" in alt_text
+        is_wilt = _is_wilt_disease(alt_text)
         
-        if is_wilt or (" Fusarium" in alt_text and "Wilt" in alt_text):
-            # This is a wilt disease image
-            # Use the first matching description
-            for img_ref, desc in CHAP4_DESCRIPTIONS.items():
-                if img_ref in alt_text or img_ref in crop_text:
-                    # Update ph-crop
-                    card = re.sub(
-                        r'<p class="ph-crop">[^<]*</p>',
-                        f'<p class="ph-crop">{desc["ph_crop"]}</p>',
-                        card
-                    )
-                    # Update ph-desc
+        # Try to find a matching description from CHAP4_DESCRIPTIONS
+        match = _find_matching_description(alt_text, crop_text)
+        
+        if match:
+            img_ref, desc = match
+
+            # Update ph-crop
+            if crop_text:
+                card = re.sub(
+                    r'<p class="ph-crop">[^<]*</p>',
+                    f'<p class="ph-crop">{desc["ph_crop"]}</p>',
+                    card,
+                )
+
+            # Update ph-desc
+            if desc_text:
+                card = re.sub(
+                    r'<p class="ph-desc">[^<]*</p>',
+                    f'<p class="ph-desc">{desc["ph_desc"]}</p>',
+                    card,
+                )
+
+            # Update alt text if we have a Bangla alt description
+            if desc.get("alt") and desc["alt"]:
+                card = re.sub(
+                    r'alt="[^"]*"',
+                    f'alt="{desc["alt"]}"',
+                    card,
+                )
+        else:
+            # No specific match found - handle based on disease type
+            if is_wilt or _is_fusarium_wilt(alt_text) or _is_verticillium_wilt(alt_text):
+                # This looks like a wilt disease but didn't match a specific ref
+                if not desc_text or _has_english_plant_pathology_keywords(desc_text):
                     card = re.sub(
                         r'<p class="ph-desc">[^<]*</p>',
-                        f'<p class="ph-desc">{desc["ph_desc"]}</p>',
-                        card
+                        '<p class="ph-desc">পাতার tissues পরিবর্তন এবং পচনের লক্ষণ।</p>',
+                        card,
                     )
-                    # Update alt if needed (already has Bangla, but ensure quality)
-                    break
-        else:
-            # For other fungi images, ensure Bangla descriptions
-            # Check if ph-desc is empty or in English
-            if not desc_text or any(word in desc_text.lower() for word in ["fungus", "rot", "spot"]):
-                # Add default Bangla description for wilt/rot
+            elif not desc_text:
+                # No description at all - add default Bangla description
                 card = re.sub(
                     r'<p class="ph-desc">[^<]*</p>',
                     '<p class="ph-desc">পাতার tissues পরিবর্তন এবং পচনের লক্ষণ।</p>',
-                    card
+                    card,
+                )
+            elif _has_english_content(desc_text):
+                # Description is in English - translate to Bangla
+                card = re.sub(
+                    r'<p class="ph-desc">[^<]*</p>',
+                    '<p class="ph-desc">পাতার tissues পরিবর্তন এবং পচনের লক্ষণ।</p>',
+                    card,
                 )
         
         updated_cards.append(card)

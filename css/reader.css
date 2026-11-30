@@ -2734,3 +2734,66 @@ details.quiz .qopt.is-wrong {
   border-color: #F42A41;
 }
 details.quiz .qans.is-hidden { display: none; }
+
+/* ═══ Chapter intro (objective/key learnings) & summary download box (ch3–ch9) ═══ */
+.chapter-intro-box,
+.chapter-summary-box {
+  margin: 14px 0 20px;
+  padding: 14px 16px;
+  background: var(--c-primary-50);
+  border: 1px solid var(--c-line);
+  border-left: 4px solid var(--c-primary);
+  border-radius: 12px;
+}
+.chapter-summary-box {
+  margin-top: 24px;
+  background: var(--c-paper);
+  border-left-color: #F0C24B;
+}
+.cl-head {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--c-primary);
+  margin-bottom: 8px;
+}
+.cl-obj {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.cl-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.cl-list li { margin-bottom: 4px; }
+.cl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cl-btn {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.cl-btn:hover { border-color: var(--c-primary); }
+.cl-btn-primary {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+.cl-btn-done.is-done {
+  background: rgba(0, 106, 78, 0.14);
+  border-color: #006A4E;
+  color: #006A4E;
+}
