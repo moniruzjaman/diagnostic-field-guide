@@ -59,6 +59,18 @@
     --c-success-soft: #E8F5F0;
     --c-warning:      #D4A017;
     --c-warning-soft: #FBF3DA;
+    
+    /* ── Chapter 4 Symptom Group Colors ────────────────────── */
+    --symptom-wilt:           #7D7D7D;        /* Grey - Wilt */
+    --symptom-leafspot:       #7CB342;        /* Lime Green - Leaf Spot */
+    --symptom-wbroom:         #ED1C24;        /* Red - Witches' Broom */
+    --symptom-canker:         #FF5722;        /* Orange - Canker */
+    --symptom-mosaic:         #009688;        /* Cyan - Mosaic */
+    --symptom-yellow:         #F9A825;        /* Orange Yellow - Yellowing */
+    --symptom-distort:        #9C27B0;        /* Purple - Distortion */
+    --symptom-littleleaf:     #FFC107;        /* Amber - Little Leaf */
+    --symptom-galls:          #FF5722;        /* Deep Orange - Galls */
+    --symptom-drying:         #607D8B;        /* Blue Grey - Drying */
 
     --font-serif-bn: 'NotoSerifBengali', 'Noto Serif Bengali', serif;
     --font-sans-bn:  'NotoSansBengali',  'Noto Sans Bengali',  sans-serif;
