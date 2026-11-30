@@ -1,6 +1,6 @@
 # উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড — বাংলা PWA ই-বুক
 
-**Plantwise Diagnostic Field Guide (Bangla Edition)**
+## Plantwise Diagnostic Field Guide (Bangla Edition)
 
 CABI **Plantwise Diagnostic Field Guide** (2015)-এর পূর্ণ বাংলা অনুবাদ ও একটি মোবাইল-প্রথম PWA। বইয়ের পাঠ্য ও অ্যাপ শেল অফলাইনে ব্যবহারযোগ্য; ছবি প্রথমবার দেখার পর ক্যাশ হয়, আর বাংলা TTS আপনার ব্রাউজার/ডিভাইসে বাংলা ভয়েস থাকার ওপর নির্ভর করে।
 
