@@ -85,3 +85,14 @@ test('wizard image card offers an optional online hand-off without embedding', (
   assert.match(html, /id="pickerGallery"/);
   assert.match(html, /id="pickerDrop"/);
 });
+
+test('dashboard closes cleanly and does not render saved case data through innerHTML', () => {
+  const html = read('dashboard.html');
+  assert.equal((html.match(/<html\b/gi) || []).length, 1);
+  assert.equal((html.match(/<\/html>/gi) || []).length, 1);
+  assert.match(html, /function renderCaseLog[\s\S]*container\.replaceChildren\(\)/);
+  assert.match(html, /crop\.textContent = c\.crop/);
+  assert.match(html, /diagnosisLabel\.textContent = `রোগনির্ণয়:`/);
+  assert.doesNotMatch(html, /<article class="case-item">\$\{[\s\S]*c\.crop/);
+  assert.match(html, /\^\[=\+\-@\]/);
+});

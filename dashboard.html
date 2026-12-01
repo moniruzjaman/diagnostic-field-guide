@@ -3643,21 +3643,54 @@ function handleGlobalSearch(val) {
         return;
       }
 
-      container.innerHTML = appState.savedCases.map(function(c) {
-        return `
-          <article class="case-item">
-            <div class="case-head">
-              <div>
-                <strong>${c.crop}</strong> · <span class="tag-pill is-green">${c.symptom}</span>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteFieldCase('${c.id}')" aria-label="নোট মুছুন">মুছুন</button>
-            </div>
-            <div style="font-size:0.9rem;"><strong>রোগনির্ণয়:</strong> ${c.diagnosis}</div>
-            ${c.note ? `<p class="muted" style="font-size:0.86rem;">${c.note}</p>` : ``}
-            <span class="muted" style="font-size:0.75rem;">তারিখ: ${c.date}</span>
-          </article>
-        `;
-      }).join(``);
+      container.replaceChildren();
+      appState.savedCases.forEach(function(c) {
+        const article = document.createElement(`article`);
+        article.className = `case-item`;
+
+        const head = document.createElement(`div`);
+        head.className = `case-head`;
+        const summary = document.createElement(`div`);
+        const crop = document.createElement(`strong`);
+        crop.textContent = c.crop;
+        summary.append(crop, document.createTextNode(` · `));
+        const symptom = document.createElement(`span`);
+        symptom.className = `tag-pill is-green`;
+        symptom.textContent = c.symptom;
+        summary.appendChild(symptom);
+
+        const deleteButton = document.createElement(`button`);
+        deleteButton.type = `button`;
+        deleteButton.className = `btn btn-secondary btn-sm`;
+        deleteButton.textContent = `মুছুন`;
+        deleteButton.setAttribute(`aria-label`, `নোট মুছুন`);
+        deleteButton.addEventListener(`click`, function() {
+          deleteFieldCase(c.id);
+        });
+        head.append(summary, deleteButton);
+
+        const diagnosis = document.createElement(`div`);
+        diagnosis.style.fontSize = `0.9rem`;
+        const diagnosisLabel = document.createElement(`strong`);
+        diagnosisLabel.textContent = `রোগনির্ণয়:`;
+        diagnosis.append(diagnosisLabel, document.createTextNode(` ${c.diagnosis}`));
+
+        article.append(head, diagnosis);
+        if (c.note) {
+          const note = document.createElement(`p`);
+          note.className = `muted`;
+          note.style.fontSize = `0.86rem`;
+          note.textContent = c.note;
+          article.appendChild(note);
+        }
+
+        const date = document.createElement(`span`);
+        date.className = `muted`;
+        date.style.fontSize = `0.75rem`;
+        date.textContent = `তারিখ: ${c.date}`;
+        article.appendChild(date);
+        container.appendChild(article);
+      });
     }
 
     function exportCasesCSV() {
@@ -3668,7 +3701,11 @@ function handleGlobalSearch(val) {
       }
       const header = `"তারিখ","ফসল","উপসর্গ","রোগনির্ণয়","পর্যবেক্ষণ ও পরামর্শ"\n`;
       const rows = appState.savedCases.map(function(c) {
-        const clean = function(s) { return `"` + String(s || ``).replace(/"/g, `""`) + `"`; };
+        const clean = function(s) {
+          let value = String(s || ``);
+          if (/^[=+\-@]/.test(value)) value = `'` + value;
+          return `"` + value.replace(/"/g, `""`) + `"`;
+        };
         return [clean(c.date), clean(c.crop), clean(c.symptom), clean(c.diagnosis), clean(c.note)].join(`,`);
       }).join(`\n`);
 
@@ -3741,7 +3778,8 @@ function handleGlobalSearch(val) {
   </script>
 </body>
 </html>
-<!-- Relevant Images with Respective Problems -->
+<!-- Legacy appended block: retained as a comment after removing malformed duplicate document content. -->
+<!-- Relevant Images with Respective Problems
 <section class="dashboard-section" id="sec-images-problems" aria-label=" relevante ছবি ও সমস্যাগুলো">
   <div class="section-header">
     <div class="section-title-group">
@@ -3919,4 +3957,6 @@ function resetQuiz() {
     </div>
   </div>
 </section>
-<!-- Version 2.0.4 - Interactive Agricultural Diagnostic Field Guide --><footer class="source-footer" style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--border-soft);"><div>© 2025 মিনিম্যাক্স ফসল disease guide. wszystkich rights reserved.</div><div>ব aurance: Plantwise Field Diagnostic Guide methodology</div><div> সংস্করণ: 2.0.4 — improved disease icon sizes (96px), English captions, management recommendations, disease quiz</div></footer>
+<!-- Version 2.0.4 - Interactive Agricultural Diagnostic Field Guide -->
+<footer class="source-footer" style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--border-soft);"><div>© 2025 মিনিম্যাক্স ফসল disease guide. wszystkich rights reserved.</div><div>ব aurance: Plantwise Field Diagnostic Guide methodology</div><div> সংস্করণ: 2.0.4 — improved disease icon sizes (96px), English captions, management recommendations, disease quiz</div></footer>
+-->
