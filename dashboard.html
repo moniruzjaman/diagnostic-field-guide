@@ -21,6 +21,55 @@
   </script>
   <!-- End Google tag -->
 
+  <!-- ============================================================
+     SEO OPTIMIZATION - Google Indexing Enhancements
+     ============================================================ -->
+  
+  <!-- Schema.org Structured Data for Dashboard Application -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "উদ্ভিদ রোগনির্ণয় ফিল্ড ড্যাশবোর্ড",
+    "description": "উপসর্গ→কারণ ম্যাট্রিক্স (সারণি ৩), কীট-মাইট অ্যাটলাস (সারণি ১–২), খনিজ পুষ্টি ঘাটতি সূচি (সারণি ৪–৫), মাঠপরীক্ষা ও কেস নোট — স력으로 অফলাইন চলে",
+    "url": "https://github.com/moniruzjaman/diagnostic-field-guide",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Offline",
+    "softwareSource": "CABI Plantwise Diagnostic Field Guide",
+    "author": {
+      "@type": "Organization",
+      "name": "Abu Md. Moniruzjaman"
+    },
+    "keywords": "plant disease diagnosis, crop health, agricultural extension, fungal bacteria viral nutrient deficiency, field guide Bangladesh"
+  }
+  </script>
+  
+  <!-- Open Graph Meta Tags for Facebook/Social Sharing -->
+  <meta property="og:title" content="উদ্ভিদ রোগনির্ণয় ফিল্ড ড্যাশবোর্ড">
+  <meta property="og:description" content="উপসর্গ→কারণ ম্যাট্রিক্স (সারণি ৩), কীট-মাইট অ্যাটলাস (সারণি ১–২), খনিজ পুষ্টি ঘাটতি সূচি (সারণি ৪–৫), মাঠপরীক্ষা ও কেস নোট। অফলাইনে চলে;">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/moniruzjaman/diagnostic-field-guide">
+  <meta property="og:image" content="https://github.com/moniruzjaman/diagnostic-field-guide/assets/dashboard-preview.jpg">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:site_name" content="ফিল্ড ড্যাশবোর্ড — উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="উদ্ভিদ রোগনির্ণয় ফিল্ড ড্যাশবোর্ড">
+  <meta name="twitter:description" content="উপসর্গ→কারণ ম্যাট্রিক্স (সারণি ৩), কীট-মাইট অ্যাটলাস (সারণি ১–২), খনিজ পুষ্টি ঘাটতি সূচি (সারণি ৪–৫), মাঠ পরীক্ষা ও কেস নোট।">
+  <meta name="twitter:image" content="https://github.com/moniruzjaman/diagnostic-field-guide/assets/dashboard-preview.jpg">
+  <meta name="twitter:creator" content="@moniruzjaman">
+  
+  <!-- Robots Meta Tag -->
+  <meta name="robots" content="index, follow, archive">
+  
+  <!-- Apple Touch Icons (if they exist) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  
+  <!-- Format Detection -->
+  <meta content="telephone=no" name="format-detection">
+
   <style>
 
     /* Local fonts (offline) — replaces Google Fonts CDN */
@@ -939,6 +988,9 @@
   </style>
 </head>
 <body>
+  <!-- Skip link for keyboard navigation -->
+  <a href="#app-root" class="sr-only focus-visible-focus">ড্যাশবোর্ডের মূল সামগ্রীতে সাবমিট করুন</a>
+
   <main class="page-grid" id="app-root">
     <!-- Top Masthead -->
     <header class="hero-header">
@@ -1022,7 +1074,8 @@
             type="search"
             id="global-search-input"
             class="input-control"
-            placeholder="যেমন: এফিড, মোজাইক, আয়রন, উইল্ট, শিকড়, থ্রিপস, টমেটো…"
+            aria-label="তৎক্ষণিক অনুসন্ধান (উপসর্গ, পোকা, রোগজীবাণু, খনিজ বা ফসল লিখুন)"
+            placeholder="যেমন: এফิด, মোজাইক, আয়রন, উইল্ট, শিকড়, থ্রিপস, টমেটো…"
             oninput="handleGlobalSearch(this.value)"
           >
         </div>
@@ -1038,10 +1091,10 @@
 
       <div class="field-group">
         <span class="field-label">দৃশ্যমান সূচি বাছাই করুন</span>
-        <div class="view-tabs" id="view-tabs" role="tablist">
+        <div class="view-tabs" id="view-tabs" role="tablist" aria-label="দৃশ্যমান সূচি বাছাই করুন">
           <button type="button" class="view-tab is-active" onclick="setActiveView('all')" data-view="all">সব সূচি (ড্যাশবোর্ড)</button>
           <button type="button" class="view-tab" onclick="setActiveView('table3')" data-view="table3">সারণি ৩: উপসর্গ ও প্যাথোজেন</button>
-          <button type="button" class="view-tab" onclick="setActiveView('table12')" data-view="table12">সারণি ১–২: কীট ও মাইট</button>
+          <button type="button" class="view-tab" onclick="setActiveView('table12')" data-view="table12">সারণি ১–২: কীট ও মाइट</button>
           <button type="button" class="view-tab" onclick="setActiveView('table4')" data-view="table4">সারণি ৪: খনিজ পুষ্টি ঘাটতি</button>
           <button type="button" class="view-tab" onclick="setActiveView('table5')" data-view="table5">সারণি ৫: চিত্র-সূচি ও ফসল</button>
           <button type="button" class="view-tab" onclick="setActiveView('field')" data-view="field">মাঠপরীক্ষা, বিভ্রান্তি ও কেস লগ</button>
@@ -1388,7 +1441,7 @@
               <textarea id="case-note" class="textarea-control" placeholder="নমুনার অবস্থা, আক্রান্ত অংশ ও কৃষকের জন্য সুপারিশ লিখুন…"></textarea>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
-              <span id="case-form-status" class="muted" aria-live="polite"></span>
+              <span id="case-form-status" class="muted" aria-live="polite" aria-atomic="true"></span>
               <button type="submit" class="btn btn-primary">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
                 কেস সংরক্ষণ করুন
@@ -1420,7 +1473,93 @@
 
   <script>
     /* ============================================================
-       DATA MODELS — 100% Grounded in CABI Plantwise Diagnostic Field Guide
+       APP STATE & DATA MODELS — 100% Grounded in CABI Plantwise Diagnostic Field Guide
+       ============================================================ */
+
+    // Application state management
+    const appState = {
+      activeView: 'all',
+      searchQuery: '',
+      selectedFieldStep: 0,
+      selectedSymptoms: ['wilt'],
+      contextMode: null, // 'biotic' | 'abiotic' | null
+      selectedCell: { symId: 'wilt', agentId: 'fungi' },
+      pestViewMode: 'cards', // 'cards' | 'table'
+      selectedPestId: 'aphid',
+      selectedNutrientId: 'N',
+      selectedConfusionId: 'fungi_watermould',
+      savedCases: []
+    };
+
+    // Persistence configuration
+    const DASH_STATE_KEY = 'pwdfg.dash.state.v1';
+
+    // Helper: create a state snapshot
+    function dashStateSnapshot() {
+      return {
+        activeView: appState.activeView,
+        selectedFieldStep: appState.selectedFieldStep,
+        selectedSymptoms: appState.selectedSymptoms,
+        contextMode: appState.contextMode,
+        selectedPestId: appState.selectedPestId,
+        selectedNutrientId: appState.selectedNutrientId,
+        selectedConfusionId: appState.selectedConfusionId,
+        savedCases: appState.savedCases
+      };
+    }
+
+    // Helper: write state to localStorage (offline fallback)
+    function writeLocalState(snapshot) {
+      try { localStorage.setItem(DASH_STATE_KEY, JSON.stringify(snapshot)); } catch (e) { /* storage unavailable */ }
+    }
+
+    // Helper: read state from localStorage
+    function readLocalState() {
+      try {
+        const raw = localStorage.getItem(DASH_STATE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+      } catch (e) { return null; }
+    }
+
+    // Helper: persist state to both localStorage and notebookAppApi
+    async function persistState() {
+      const snapshot = dashStateSnapshot();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(snapshot);
+        }
+      } catch (e) { /* ignore in static preview */ }
+      writeLocalState(snapshot);
+    }
+
+    // Helper: apply loaded state from persistence
+    function applyLoadedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.activeView === 'string') appState.activeView = saved.activeView;
+      if (typeof saved.selectedFieldStep === 'number') appState.selectedFieldStep = saved.selectedFieldStep;
+      if (Array.isArray(saved.selectedSymptoms)) appState.selectedSymptoms = saved.selectedSymptoms;
+      if (saved.contextMode === 'biotic' || saved.contextMode === 'abiotic' || saved.contextMode === null) appState.contextMode = saved.contextMode;
+      if (typeof saved.selectedPestId === 'string') appState.selectedPestId = saved.selectedPestId;
+      if (typeof saved.selectedNutrientId === 'string') appState.selectedNutrientId = saved.selectedNutrientId;
+      if (typeof saved.selectedConfusionId === 'string') appState.selectedConfusionId = saved.selectedConfusionId;
+      if (Array.isArray(saved.savedCases)) appState.savedCases = saved.savedCases;
+    }
+
+    // Helper: load initial state on app start
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          applyLoadedState(await window.notebookAppApi.getAppState());
+          return;
+        }
+      } catch (e) { /* fall through to localStorage */ }
+      applyLoadedState(readLocalState());
+    }
+
+    /* ============================================================
+       DATA MODES — Grounded in CABI Plantwise Diagnostic Field Guide
        ============================================================ */
 
     const FIELD_STEPS = [
@@ -2608,24 +2747,6 @@
     ];
 
     /* ============================================================
-       APPLICATION STATE
-       ============================================================ */
-    let appState = {
-      activeView: `all`,
-      searchQuery: ``,
-      selectedFieldStep: 0,
-      selectedSymptoms: [`wilt`],
-      contextMode: null, // 'biotic' | 'abiotic' | null
-      selectedCell: { symId: `wilt`, agentId: `fungi` },
-      pestViewMode: `cards`, // 'cards' | 'table'
-      selectedPestId: `aphid`,
-      selectedNutrientId: `N`,
-      selectedConfusionId: `fungi_watermould`,
-      savedCases: []
-    };
-
-
-    /* ============================================================
        SVG LINE DRAWINGS (সারণি ২ — কীট ও মাইট রেখাচিত্র)
        ============================================================ */
     function getPestSvg(pestId) {
@@ -2793,73 +2914,6 @@
     }
 
     /* ============================================================
-       STATE PERSISTENCE (notebookAppApi)
-       ============================================================ */
-    /* ============================================================
-       STATE PERSISTENCE — host notebookAppApi if present, else
-       localStorage (PWA offline fallback). Same state shape.
-       ============================================================ */
-    const DASH_STATE_KEY = `pwdfg.dash.state.v1`;
-
-    function dashStateSnapshot() {
-      return {
-        activeView: appState.activeView,
-        selectedFieldStep: appState.selectedFieldStep,
-        selectedSymptoms: appState.selectedSymptoms,
-        contextMode: appState.contextMode,
-        selectedPestId: appState.selectedPestId,
-        selectedNutrientId: appState.selectedNutrientId,
-        selectedConfusionId: appState.selectedConfusionId,
-        savedCases: appState.savedCases
-      };
-    }
-
-    function writeLocalState(snapshot) {
-      try { localStorage.setItem(DASH_STATE_KEY, JSON.stringify(snapshot)); } catch (e) { /* storage unavailable */ }
-    }
-
-    function readLocalState() {
-      try {
-        const raw = localStorage.getItem(DASH_STATE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return (parsed && typeof parsed === `object`) ? parsed : null;
-      } catch (e) { return null; }
-    }
-
-    async function persistState() {
-      const snapshot = dashStateSnapshot();
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          await window.notebookAppApi.setAppState(snapshot);
-        }
-      } catch (e) { /* ignore in static preview */ }
-      writeLocalState(snapshot);
-    }
-
-    function applyLoadedState(saved) {
-      if (!saved || typeof saved !== `object`) return;
-      if (typeof saved.activeView === `string`) appState.activeView = saved.activeView;
-      if (typeof saved.selectedFieldStep === `number`) appState.selectedFieldStep = saved.selectedFieldStep;
-      if (Array.isArray(saved.selectedSymptoms)) appState.selectedSymptoms = saved.selectedSymptoms;
-      if (saved.contextMode === `biotic` || saved.contextMode === `abiotic` || saved.contextMode === null) appState.contextMode = saved.contextMode;
-      if (typeof saved.selectedPestId === `string`) appState.selectedPestId = saved.selectedPestId;
-      if (typeof saved.selectedNutrientId === `string`) appState.selectedNutrientId = saved.selectedNutrientId;
-      if (typeof saved.selectedConfusionId === `string`) appState.selectedConfusionId = saved.selectedConfusionId;
-      if (Array.isArray(saved.savedCases)) appState.savedCases = saved.savedCases;
-    }
-
-    async function loadInitialState() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          applyLoadedState(await window.notebookAppApi.getAppState());
-          return;
-        }
-      } catch (e) { /* fall through to localStorage */ }
-      applyLoadedState(readLocalState());
-    }
-
-    /* ============================================================
        UI HANDLERS (All hoisted function declarations)
        ============================================================ */
     function setActiveView(view) {
@@ -2907,10 +2961,26 @@
       persistState();
     }
 
-    function handleGlobalSearch(val) {
+    /* Debounce helper - waits for user to stop typing before executing */
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = function() {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
+/* Debounced search handler */
+function handleGlobalSearch(val) {
       appState.searchQuery = (val || ``).trim().toLowerCase();
       renderAllDataViews();
     }
+    // Wrap with debounce for performance
+    const debouncedHandleGlobalSearch = debounce(handleGlobalSearch, 300);
 
     function resetAllFilters() {
       appState.searchQuery = ``;
@@ -3749,7 +3819,7 @@ const quizData = [
   { id: 'leaf-spot', question: 'পাতা দাগের.primary কাসেন্সন What is the primary cause of Leaf Spot?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 0, image: '🟢' },
   { id: 'mosaic', question: 'মোজাইক রোগের.primary কাসেন্সন What is the primary cause of Mosaic?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 2, image: '🟦' },
   { id: 'canker', question: 'ক্যান্সার রোগের.primary কাসেন্সন What is the primary cause of Canker?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 1, image: '🟧' },
-  { id: 'wbroom', question: 'ব্রুট Broses রোগের.primary কাসেন্সন What is the primary cause of Witches\\' Broom?', options: ['Fusarium fungus', 'Bacterial infection', 'Phytoplasma', 'Nutrient deficiency'], answer: 2, image: '🔴' },
+  { id: 'wbroom', question: 'ব্রুট Broses রোগের.primary কাসেন্সন What is the primary cause of Witches\' Broom?', options: ['Fusarium fungus', 'Bacterial infection', 'Phytoplasma', 'Nutrient deficiency'], answer: 2, image: '🔴' },
   { id: 'nutrient', question: 'পুষ্টি ঘাটতি রোগের.primary কাসেন্সন What is the primary cause of Nutrient Deficiency?', options: ['Fusarium fungus', 'Bacterial infection', 'Virus', 'Nutrient deficiency'], answer: 3, image: '🟨' }
 ];
 
