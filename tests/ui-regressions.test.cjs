@@ -94,5 +94,5 @@ test('dashboard closes cleanly and does not render saved case data through inner
   assert.match(html, /crop\.textContent = c\.crop/);
   assert.match(html, /diagnosisLabel\.textContent = `রোগনির্ণয়:`/);
   assert.doesNotMatch(html, /<article class="case-item">\$\{[\s\S]*c\.crop/);
-  assert.match(html, /\^\[=\+\-@\]/);
+  assert.match(html, /\/\^\[\=\+\\-\@\]\//);
 });
