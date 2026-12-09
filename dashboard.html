@@ -1896,10 +1896,12 @@
       const items = T3_GALLERY[agentId] || [];
       if (!items.length) return { hero: null, items: [] };
       const kws = SYMPTOM_HERO_KW[symId] || [];
-      const hero = items.find(function(it) {
+      // Filter ALL items by symptom keywords, not just hero — prevents symptom-image mismatch
+      const filteredItems = kws.length ? items.filter(function(it) {
         return kws.some(function(k) { return it.cap.includes(k); });
-      }) || items[0];
-      return { hero: hero, items: items };
+      }) : items;
+      const hero = filteredItems.length ? filteredItems[0] : null;
+      return { hero: hero, items: filteredItems };
     }
     function galleryItemHTML(it, isHero) {
       const bn = it.page.toLocaleString(`bn-BD`);
@@ -3200,7 +3202,7 @@ function handleGlobalSearch(val) {
 
       const strip = gal.items.length > 1 ? `
         <div class="g-wrap">
-          <div class="g-head"><strong>এই কারণগোষ্ঠীর সব ছবি (${bnCount}টি)</strong><span class="muted">— পাতা, কাণ্ড, শিকড়, ফল; ছবিতে চাপ দিলে বইয়ের সেই পৃষ্ঠায় যাবে</span></div>
+          <div class="g-head"><strong>এই উপসর্গের ছবি (${bnCount}টি)</strong><span class="muted">— পাতা, কাণ্ড, শিকড়, ফল; ছবিতে চাপ দিলে বইয়ের সেই পৃষ্ঠায় যাবে</span></div>
           <div class="g-strip">${gal.items.map(function(it) { return galleryItemHTML(it, false); }).join(``)}</div>
         </div>` : ``;
 
