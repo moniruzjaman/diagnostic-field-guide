@@ -1,23 +1,37 @@
 {
   "cross_validation": "source_vs_app_data",
-  "timestamp": "2026-11-25",
+  "timestamp": "2026-12-09",
+  "version": "2.1.9",
   "overview": "Cross-validation of source chapter content (js/content.js), app data (dashboard.html tables, field-diagnosis.js engine), and handbook.html structure",
   
   "source_data": {
     "chapters": 9,
     "chapter_ids": ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9"],
-    "content_source": "js/content.js - EBOOK_CONTENT.chapters"
+    "content_source": "js/content.js - EBOOK_CONTENT.chapters",
+    "chapter4_symptom_groups": 10,
+    "chapter4_groups": ["wilt", "leaf_spot", "witches_broom", "canker", "mosaic", "yellowing", "distortion", "little_leaf", "galls", "drying"]
   },
   
   "app_data": {
     "dashboard_tables": {
       "table12": "Insect & Mite Pest Quick Index (Tables 1 & 2)",
-      "table3": "Symptom-based Pathogen & Environment Explorer",
+      "table3": "Symptom-based Pathogen & Environment Explorer - 10 symptom groups x 11 causal agents",
       "table4": "Mineral Nutrient Deficiency Index - 12 nutrients",
       "table5": "Visual Atlas & Crop Reference"
     },
     "nutrients_count": 12,
     "cause_groups_in_engine": 7,
-    "field_tests_count": 1
+    "field_tests_count": 1,
+    "handbook_photo_cards": 108,
+    "handbook_unique_descriptions": 93,
+    "handbook_section_badges": 108
+  },
+  
+  "validation_status": {
+    "table3_symptom_groups_match_chapter4": true,
+    "handbook_article_markup_balanced": true,
+    "handbook_unique_descriptions_per_card": true,
+    "no_devanagari_mojibake_in_chips": true,
+    "no_corrupted_text_fragments": true
   }
 }

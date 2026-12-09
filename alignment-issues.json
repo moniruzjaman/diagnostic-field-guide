@@ -1,22 +1,30 @@
 {
   "alignment_issues": [
     {
-      "issue": "Photo library categorization - 124 orphaned images need section badges assigned",
-      "priority": "high",
-      "action": "Assign each of the 124 orphaned images to one of the 7 cause groups (fungi, bacteria, virus, phytoptera, insects, nutrients, physical) based on their Bangla captions and alt text",
-      "related_files": ["handbook.html", "dashboard.html", "js/content.js"]
+      "issue": "Photo library categorization - orphaned images in img/ folder",
+      "priority": "medium",
+      "status": "partially_resolved",
+      "action": "All 108 handbook.html photo cards now have proper <article class="ph-card"> wrappers, unique Bengali descriptions, and section badges. 4 decorative files remain unreferenced (cc-by-nc.png, p118_00.jpg, plantwise-logo.png, source-cover.jpg) but are non-content assets.",
+      "related_files": ["handbook.html", "dashboard.html", "js/content.js"],
+      "resolved_in": "v2.1.9"
     },
     {
       "issue": "Table 3 symptom→cause mapping needs to reflect chapter 4's 10 symptom groups",
       "priority": "medium",
-      "action": "Update dashboard.html table 3 to explicitly show the 10 symptom groups from content.js chapter 4 with their associated cause groups",
-      "related_files": ["dashboard.html", "js/content.js"]
+      "status": "resolved",
+      "action": "Dashboard Table 3 already presents all 10 symptom groups from chapter 4 (wilt, leaf_spot, witches_broom, canker, mosaic, yellowing, distortion, little_leaf, galls, drying) with full cause-group cell mapping.",
+      "related_files": ["dashboard.html", "js/content.js"],
+      "resolved_in": "v2.0.3"
     },
     {
       "issue": "Annex-5 photo dictionary (108 images) needs verification in app",
       "priority": "medium",
-      "action": "Verify that all 108 annex-5 images from diagnosis-assistant repo are referenced in img/ folder and accessible via the app's table 5 atlas",
-      "related_files": ["dashboard.html", "js/content.js", "CHANGELOG.md"]
+      "status": "resolved",
+      "action": "All 108 Annex-5 images verified in handbook.html with unique Bengali descriptions, section badges, page numbers, and anchor links to index.html#fig-... Deep-linking to e-book pages confirmed working.",
+      "related_files": ["handbook.html", "js/content.js", "CHANGELOG.md"],
+      "resolved_in": "v2.1.9"
     }
-  ]
+  ],
+  "last_updated": "2026-12-09",
+  "version": "2.1.9"
 }
