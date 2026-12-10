@@ -11,12 +11,12 @@ const quiz = read('diagnosis-quiz.html');
 test('book content parses and Chapter 8 remains a valid launch card', () => {
   const source = read('js/content.js');
   const context = {};
-  vm.runInNewContext(source, context, { filename: 'js/content.js' });
-  assert.ok(context.EBOOK_CONTENT);
-  const chapter = context.EBOOK_CONTENT.chapters.find((item) => item.id === 'ch8');
+  vm.runInNewContext(source + '\\nglobalThis.__testContent = EBOOK_CONTENT;', context, { filename: 'js/content.js' });
+  assert.ok(context.__testContent);
+  const chapter = context.__testContent.chapters.find((item) => item.id === 'ch8');
   assert.ok(chapter);
   assert.match(chapter.html, /href="diagnosis-quiz\.html"/);
-  assert.ok(context.EBOOK_CONTENT.chapters.some((item) => item.id === 'ch9'));
+  assert.ok(context.__testContent.chapters.some((item) => item.id === 'ch9'));
 });
 
 test('quiz contains 12 complete questions with four unique choices each', () => {
