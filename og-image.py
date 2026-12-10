@@ -2,14 +2,18 @@
 """Build the 1200x630 Bangla-first social preview for Diagnostic Field Guide.
 
 Requires Pillow with RAQM support and a Bengali-capable Noto Sans Bengali TTF.
-On GitHub Actions, fonts-noto-core provides the font automatically.
+Static Regular/Bold TTFs are bundled in fonts/ (the site's woff2 files cannot
+be loaded by Pillow), so no system font package is needed in CI or locally.
+RAQM shaping matters for Bengali conjuncts; without it the text still renders
+but joins/ligatures degrade, so a fallback to the basic layout is warned about.
 """
 from __future__ import annotations
 
 import argparse
 import os
+import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 
 ROOT = Path(__file__).resolve().parent
 W, H = 1200, 630
@@ -30,10 +34,13 @@ def find_font(explicit: str | None, bold: bool) -> Path:
         ["NotoSansBengali-Bold.ttf", "NotoSansBengali-Bold.otf"]
         if bold else ["NotoSansBengali-Regular.ttf", "NotoSansBengali.ttf"]
     )
+    # Bundled repo fonts first: identical rendering everywhere, and no
+    # dependence on distro packages (e.g. fonts-noto-core, dropped in
+    # Ubuntu 26.04). Explicit --font-*/env overrides above still win.
     roots = [
+        ROOT / "fonts",
         Path("/usr/share/fonts/truetype/noto"),
         Path("/usr/share/fonts/truetype"),
-        ROOT / "fonts",
         Path.home() / ".local/share/fonts",
     ]
     for root in roots:
@@ -42,16 +49,34 @@ def find_font(explicit: str | None, bold: bool) -> Path:
         if path.is_file():
             return path
     raise SystemExit(
-        "Noto Sans Bengali TTF not found. Install fonts-noto-core or pass "
+        "Noto Sans Bengali TTF not found. Expected fonts/NotoSansBengali-"
+        "Regular.ttf and fonts/NotoSansBengali-Bold.ttf, or pass "
         "--font-regular and --font-bold. WOFF2 files cannot be loaded by Pillow."
     )
 
 
+_raqm_warned = False
+
+
 def load_font(path: Path, size: int):
-    try:
-        return ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.RAQM)
-    except (AttributeError, TypeError):
-        return ImageFont.truetype(str(path), size)
+    # RAQM (HarfBuzz/FriBidi shaping) is required for correct Bengali
+    # conjuncts/ligatures. Only request it when this Pillow build has it;
+    # otherwise fall back to basic layout with a visible warning instead
+    # of dying on an unexpected exception type across Pillow versions.
+    global _raqm_warned
+    if features.check("raqm") and hasattr(ImageFont.Layout, "RAQM"):
+        try:
+            return ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.RAQM)
+        except Exception:
+            pass  # fall through to the basic-layout load below
+    if not _raqm_warned:
+        _raqm_warned = True
+        print(
+            "WARNING: Pillow RAQM shaping unavailable; Bengali conjuncts may "
+            "render degraded. Install a Pillow wheel with RAQM support.",
+            file=sys.stderr,
+        )
+    return ImageFont.truetype(str(path), size)
 
 
 def gradient() -> Image.Image:

@@ -96,7 +96,7 @@ js/tts.js             বাংলা Text-to-Speech
 js/share.js           ক্রস-প্ল্যাটফর্ম শেয়ার
 sw.js                 অফলাইন Service Worker (shell + image precache)
 manifest.webmanifest  PWA ম্যানিফেস্ট
-fonts/                Noto Sans/Serif Bengali (woff2, লোকালি বান্ডেল)
+fonts/                Noto Sans/Serif Bengali (woff2, লোকালি বান্ডেল) + NotoSansBengali TTF (og-image.py-এর জন্য)
 img/                  মূল বইয়ের ২৬৫টি ছবি
 icons/                PWA আইকন
 og-image.py           1200×630 সোশ্যাল প্রিভিউ জেনারেটর (Pillow + Noto Sans Bengali TTF)\nog-image.jpg          জেনারেটেড সোশ্যাল শেয়ার প্রিভিউ (1200×630)
