@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#006A4E">
+<meta name="description" content="ফসলের লক্ষণ দেখে সম্ভাব্য রোগ, পোকা বা পুষ্টির ঘাটতি শনাক্ত ও তুলনা করার ১২টি সংক্ষিপ্ত অনুশীলন।">
+<title>রোগনির্ণয় অনুশীলন — উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/reader.css">
+<style>
+:root{--quiz-green:#006a4e;--quiz-ink:#20332d;--quiz-muted:#61736b;--quiz-line:#dce7e1;--quiz-paper:#fff;--quiz-soft:#f3f8f5}
+body{background:#f5f8f6;color:var(--quiz-ink)}
+.quiz-page{max-width:850px;margin:0 auto;padding:22px 16px 64px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px}
+.quiz-head a{color:var(--quiz-green);font-weight:700;text-decoration:none}
+.quiz-title{font-size:clamp(1.45rem,4vw,2rem);line-height:1.35;margin:10px 0 6px;color:var(--quiz-green)}
+.quiz-sub{color:var(--quiz-muted);margin:0 0 22px;font-size:.95rem}
+.question{background:var(--quiz-paper);border:1px solid var(--quiz-line);border-radius:15px;padding:18px;margin:0 0 14px;box-shadow:0 3px 12px rgba(18,55,40,.045)}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.qnum{flex:0 0 34px;height:34px;border-radius:10px;background:#e5f2ec;color:var(--quiz-green);display:grid;place-items:center;font-weight:800}
+.qtitle{font-weight:750;line-height:1.65;margin:1px 0 14px}
+.options{display:grid;gap:8px;margin:0 0 14px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--quiz-line);border-radius:10px;cursor:pointer;line-height:1.5}
+.option:has(input:checked){border-color:var(--quiz-green);background:var(--quiz-soft)}
+.option input{margin-top:5px;accent-color:var(--quiz-green)}
+.check{border:0;border-radius:9px;background:var(--quiz-green);color:#fff;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.check:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none;margin-top:12px;padding:13px 14px;border-radius:10px;line-height:1.65;background:#eef6f1;border-left:4px solid var(--quiz-green)}
+.result.show{display:block}
+.result.wrong{background:#fff5ed;border-left-color:#b66a24}
+.result strong{display:block;margin-bottom:4px}
+.quiz-foot{margin-top:24px;text-align:center;color:var(--quiz-muted);font-size:.85rem}
+@media(max-width:560px){.quiz-page{padding:16px 12px 48px}.question{padding:14px}.quiz-head{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<main class="quiz-page">
+  <nav class="quiz-head" aria-label="প্রধান নেভিগেশন">
+    <a href="index.html">← ফিল্ড গাইডে ফিরুন</a>
+    <a href="#questions">প্রশ্নে যান ↓</a>
+  </nav>
+  <h1 class="quiz-title">রোগনির্ণয় অনুশীলন</h1>
+  <p class="quiz-sub">লক্ষণ ও চিহ্ন মিলিয়ে সবচেয়ে সম্ভাব্য কারণ বাছুন। উত্তর যাচাই করলে কাছাকাছি কারণ থেকে পার্থক্যটি দেখুন।</p>
+  <section id="questions" aria-label="রোগনির্ণয় প্রশ্নাবলি">
+    <article class="question" data-correct="b" data-answer="ধানের ব্লাস্ট" data-explanation="ব্লাস্টে সাধারণত দুই প্রান্ত সরু স্পিন্ডল-আকৃতির ক্ষত দেখা যায়। Brown spot-ও ধূসর কেন্দ্রযুক্ত হতে পারে, তবে দাগ সাধারণত গোল বা ডিম্বাকার; তাই শুধু কেন্দ্রের রং নয়, ক্ষতের গড়ন মিলিয়ে দেখুন।">
+      <div class="qtop"><span class="qnum">১</span><div class="qtitle">ধানের পাতায় দুই প্রান্ত সরু, মাঝখান চওড়া ও ধূসর-সাদা—এমন স্পিন্ডল-আকৃতির ক্ষত দেখা যাচ্ছে। কোন রোগটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="a"> তামাক-দাগ (Brown spot)</label>
+        <label class="option"><input type="radio" name="q1" value="b"> ধানের ব্লাস্ট</label>
+        <label class="option"><input type="radio" name="q1" value="c"> ব্যাকটেরিয়াল লিফ ব্লাইট</label>
+        <label class="option"><input type="radio" name="q1" value="d"> টাংরো</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="শিথ ব্লাইট" data-explanation="শিথ ব্লাইটে পানির রেখার কাছাকাছি পাতার খোলসে অনিয়মিত ধূসর-সবুজ ক্ষত দেখা যায়, যা আর্দ্রতায় ওপরের দিকে বাড়তে পারে। BLB সাধারণত পাতার ডগা বা কিনারা থেকে শিরা বরাবর ছড়ায়।">
+      <div class="qtop"><span class="qnum">২</span><div class="qtitle">ধানের পাতার খোলসে পানির রেখার কাছে অনিয়মিত ধূসর-সবুজ ক্ষত; আর্দ্রতায় তা ওপরের দিকে বাড়ছে। কোনটি বেশি সম্ভাব্য?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="a"> ব্যাকটেরিয়াল লিফ ব্লাইট</label>
+        <label class="option"><input type="radio" name="q2" value="b"> শিথ ব্লাইট</label>
+        <label class="option"><input type="radio" name="q2" value="c"> ধানের ব্লাস্ট</label>
+        <label class="option"><input type="radio" name="q2" value="d"> টাংরো</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="মাজরা পোকা" data-explanation="লার্ভাসহ সহজে টেনে বের হওয়া শুকনো কেন্দ্রীয় পাতা (Dead heart) মাজরা পোকার বৈশিষ্ট্য। বাদামি গাছফড়িংয়ে গোড়ায় ফড়িংয়ের উপস্থিতি ও হপার বার্ন খুঁজুন।">
+      <div class="qtop"><span class="qnum">৩</span><div class="qtitle">ধানের কেন্দ্রীয় পাতা শুকিয়ে গেছে। আলতো টানলে সহজে বেরিয়ে আসে এবং কাণ্ডের ভেতরে লার্ভা পাওয়া যায়। কারণ কী?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="a"> বাদামি গাছফড়িং</label>
+        <label class="option"><input type="radio" name="q3" value="b"> মাজরা পোকা</label>
+        <label class="option"><input type="radio" name="q3" value="c"> ইঁদুরের ক্ষতি</label>
+        <label class="option"><input type="radio" name="q3" value="d"> জলাবদ্ধতা</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="c" data-answer="আর্লি ব্লাইট" data-explanation="নিচের বয়স্ক পাতায় বাদামি ক্ষতের মধ্যে একাধিক ঘন বলয় বা target pattern আর্লি ব্লাইটের পক্ষে যায়। Septoria-তে সাধারণত ছোট ধূসর কেন্দ্র ও গাঢ় কিনারার দাগ থাকে, স্পষ্ট বলয় নয়।">
+      <div class="qtop"><span class="qnum">৪</span><div class="qtitle">টমেটোর নিচের বয়স্ক পাতায় বাদামি দাগের মধ্যে একাধিক স্পষ্ট ঘন বলয় (target pattern) দেখা যাচ্ছে। কোন রোগটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="a"> লেট ব্লাইট</label>
+        <label class="option"><input type="radio" name="q4" value="b"> সেপ্টোরিয়া</label>
+        <label class="option"><input type="radio" name="q4" value="c"> আর্লি ব্লাইট</label>
+        <label class="option"><input type="radio" name="q4" value="d"> লিফ মোল্ড</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="ব্যাকটেরিয়াল উইল্ট" data-explanation="কাটা কাণ্ডের ভাসকুলার টিস্যু থেকে পানিতে সাদা সুতোর মতো bacterial streaming ব্যাকটেরিয়াল উইল্টের পক্ষে যায়। ল্যাটেক্স বা অন্য রসকে ভুল করে streaming ভাবা যায়—সুস্থ কাণ্ডের সাথে তুলনা করুন; সন্দেহ থাকলে পরীক্ষাগারে নিশ্চিত করুন।">
+      <div class="qtop"><span class="qnum">৫</span><div class="qtitle">টমেটো গাছ দ্রুত নেতিয়ে পড়েছে, পাতা এখনো সবুজ। কাটা কাণ্ড পানিতে রাখলে ভাসকুলার টিস্যু থেকে সাদা সুতোর মতো ধারা বের হয়। কোনটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="a"> ফিউজারিয়াম উইল্ট</label>
+        <label class="option"><input type="radio" name="q5" value="b"> ব্যাকটেরিয়াল উইল্ট</label>
+        <label class="option"><input type="radio" name="q5" value="c"> আর্লি ব্লাইট</label>
+        <label class="option"><input type="radio" name="q5" value="d"> পটাসিয়ামের অভাব</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="a" data-answer="সেপ্টোরিয়া" data-explanation="ছোট গোল দাগে ধূসর কেন্দ্র ও গাঢ় কিনারা Septoria-র সাথে মেলে। আর্লি ব্লাইটে target-ring বেশি বৈশিষ্ট্যপূর্ণ; লিফ মোল্ডে পাতার নিচে জলপাই-ধূসর ছাঁচ দেখা যায়।">
+      <div class="qtop"><span class="qnum">৬</span><div class="qtitle">টমেটোর পাতায় অনেক ছোট গোল দাগ; প্রতিটির কেন্দ্র ধূসর ও কিনারা গাঢ়। স্পষ্ট বলয় বা পাতার নিচে জলপাই-ধূসর ছাঁচ নেই। কোনটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="a"> সেপ্টোরিয়া</label>
+        <label class="option"><input type="radio" name="q6" value="b"> আর্লি ব্লাইট</label>
+        <label class="option"><input type="radio" name="q6" value="c"> লিফ মোল্ড</label>
+        <label class="option"><input type="radio" name="q6" value="d"> লেট ব্লাইট</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="ডায়মন্ড ব্যাক মথ" data-explanation="ব্রাসিকা পাতায় জানালার মতো খাওয়া এবং লার্ভার ছোঁয়ায় কুঁকড়ে সিল্কের সুতোয় ঝুলে পড়া DBM-এর পক্ষে যায়। এফিড সাধারণত কচি ডগায় দলবদ্ধ থাকে এবং আঠালো honeydew তৈরি করে।">
+      <div class="qtop"><span class="qnum">৭</span><div class="qtitle">সরিষার পাতায় জানালার মতো স্বচ্ছ খাওয়া দাগ। লার্ভাকে ছুঁলে কুঁকড়ে সিল্কের সুতোয় ঝুলে পড়ে। কোন পোকা?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="a"> ক্যাবেজ এফিড</label>
+        <label class="option"><input type="radio" name="q7" value="b"> ডায়মন্ড ব্যাক মথ</label>
+        <label class="option"><input type="radio" name="q7" value="c"> হোয়াইট ফ্লাই</label>
+        <label class="option"><input type="radio" name="q7" value="d"> জাসিড</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="c" data-answer="নাইট্রোজেনের অভাব" data-explanation="নাইট্রোজেন চলাচলকারী পুষ্টি; ঘাটতিতে সাধারণত বয়স্ক পাতা আগে সমানভাবে হলুদ হয়। সালফারের ঘাটতিতে কচি পাতা আগে ফিকে হতে পারে; আয়রনের ঘাটতিতে নতুন পাতায় শিরার মাঝখানে হলদে ভাব বেশি দেখা যায়।">
+      <div class="qtop"><span class="qnum">৮</span><div class="qtitle">ধানের নিচের বয়স্ক পাতাগুলো আগে সমানভাবে ফিকে হলুদ হচ্ছে, নতুন পাতা তুলনামূলক সবুজ। কোন পুষ্টির অভাবটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="a"> সালফার (S)</label>
+        <label class="option"><input type="radio" name="q8" value="b"> আয়রন (Fe)</label>
+        <label class="option"><input type="radio" name="q8" value="c"> নাইট্রোজেন (N)</label>
+        <label class="option"><input type="radio" name="q8" value="d"> ক্যালসিয়াম (Ca)</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="ম্যাগনেসিয়ামের অভাব" data-explanation="Mg চলাচলকারী পুষ্টি, তাই ঘাটতির লক্ষণ আগে বয়স্ক পাতায় দেখা যায়; শিরার মাঝখানে হলদে ভাব এবং শিরা তুলনামূলক সবুজ থাকে। Fe ঘাটতি সাধারণত নতুন পাতায় আগে দেখা যায়।">
+      <div class="qtop"><span class="qnum">৯</span><div class="qtitle">বয়স্ক পাতায় শিরার মাঝখানে হলদে ভাব, কিন্তু শিরাগুলো তুলনামূলক সবুজ। একই বয়সের অন্য পাতাতেও একই ধরন। কোন অভাবটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="a"> আয়রন (Fe)</label>
+        <label class="option"><input type="radio" name="q9" value="b"> ম্যাগনেসিয়াম (Mg)</label>
+        <label class="option"><input type="radio" name="q9" value="c"> নাইট্রোজেন (N)</label>
+        <label class="option"><input type="radio" name="q9" value="d"> সালফার (S)</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="ভাইরাসজনিত মোজাইক সন্দেহ" data-explanation="অসমান ফিকে-গাঢ় মোজাইক ও পাতার বিকৃতি ভাইরাসের সন্দেহ বাড়ায়, কিন্তু একে একা নিশ্চিত প্রমাণ ধরা যাবে না। বাহক-পোকা, আক্রান্ত গাছের বিন্যাস, নতুন পাতার লক্ষণ ও প্রয়োজনে পরীক্ষার ফল মিলিয়ে সিদ্ধান্ত নিন।">
+      <div class="qtop"><span class="qnum">১০</span><div class="qtitle">পাতায় অসমান ফিকে-গাঢ় সবুজ মোজাইক, নতুন পাতায় বিকৃতি এবং কিছু গাছে খর্বতা দেখা যাচ্ছে। কোন কারণটি আগে সন্দেহ করবেন?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="a"> নাইট্রোজেনের সমসত্ত্ব ঘাটতি</label>
+        <label class="option"><input type="radio" name="q10" value="b"> ভাইরাসজনিত মোজাইক</label>
+        <label class="option"><input type="radio" name="q10" value="c"> পটাসিয়ামের কিনারা-পোড়া</label>
+        <label class="option"><input type="radio" name="q10" value="d"> ম্যাগনেসিয়ামের শিরা-মধ্যবর্তী হলদে ভাব</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="b" data-answer="ফাইটোপ্লাজমাজনিত বেগুনের ছোট পাতা রোগ" data-explanation="অস্বাভাবিক ছোট পাতা, খর্ব বৃদ্ধি, ঘন গুচ্ছ/রোসেট এবং ফুলের অংশ পাতার মতো হয়ে যাওয়া (ফাইলোডি) little leaf রোগের পক্ষে যায়। মাইটের সন্দেহে কচি পাতার নিচে লেন্সে মাইট ও ডিম সরাসরি খুঁজুন।">
+      <div class="qtop"><span class="qnum">১১</span><div class="qtitle">বেগুনে পাতা অস্বাভাবিক ছোট, গাছ খর্ব ও ডগায় পাতার ঘন গুচ্ছ; ফুলের অংশ পাতার মতো হচ্ছে। কোনটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="a"> মাইটের আক্রমণ</label>
+        <label class="option"><input type="radio" name="q11" value="b"> ফাইটোপ্লাজমাজনিত ছোট পাতা রোগ</label>
+        <label class="option"><input type="radio" name="q11" value="c"> পটাসিয়ামের অভাব</label>
+        <label class="option"><input type="radio" name="q11" value="d"> ব্যাকটেরিয়াল উইল্ট</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+    <article class="question" data-correct="c" data-answer="কলার বাঞ্চি টপ" data-explanation="পাতার শিরায় গাঢ় সবুজ dot-dash বা hook-চিহ্ন, খর্বতা এবং মুকুটে সরু পাতার গুচ্ছ বাঞ্চি টপের পক্ষে যায়। Sigatoka-তে পাতায় লম্বাটে হলুদ দাগ পরে বাদামি নেক্রোটিক ক্ষত হয়।">
+      <div class="qtop"><span class="qnum">১২</span><div class="qtitle">কলার পাতার শিরা বরাবর গাঢ় সবুজ হুক/ডট-ড্যাশ দাগ, গাছ খর্ব এবং মুকুটে সরু পাতার গুচ্ছ। কোন রোগটি বেশি মেলে?</div></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="a"> সিগাটোকা</label>
+        <label class="option"><input type="radio" name="q12" value="b"> পানামা উইল্ট</label>
+        <label class="option"><input type="radio" name="q12" value="c"> বাঞ্চি টপ</label>
+        <label class="option"><input type="radio" name="q12" value="d"> কাণ্ড-ছিদ্রকারী</label>
+      </div><button class="check" type="button">উত্তর যাচাই</button><div class="result" aria-live="polite"></div>
+    </article>
+  </section>
+  <p class="quiz-foot">উত্তরগুলো সম্ভাব্য কারণ তুলনা করতে সহায়তা করে; মাঠে একাধিক লক্ষণ, গাছের অবস্থা ও প্রয়োজনে নমুনা পরীক্ষা মিলিয়ে সিদ্ধান্ত নিন।</p>
+</main>
+<script>
+document.querySelectorAll('.question').forEach((card)=>{
+  const button=card.querySelector('.check');
+  const result=card.querySelector('.result');
+  button.addEventListener('click',()=>{
+    const selected=card.querySelector('input[type="radio"]:checked');
+    if(!selected){result.className='result show wrong';result.textContent='আগে একটি উত্তর নির্বাচন করুন।';return;}
+    const correct=selected.value===card.dataset.correct;
+    result.className='result show'+(correct?'':' wrong');
+    const heading=document.createElement('strong');
+    heading.textContent=correct?'সঠিক উত্তর':'সঠিক উত্তর: '+card.dataset.answer;
+    result.replaceChildren(heading,document.createTextNode(card.dataset.explanation));
+  });
+});
+</script>
+</body>
+</html>
