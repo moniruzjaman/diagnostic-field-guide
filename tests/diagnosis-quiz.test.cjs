@@ -11,7 +11,7 @@ const quiz = read('diagnosis-quiz.html');
 test('book content parses and Chapter 8 remains a valid launch card', () => {
   const source = read('js/content.js');
   const context = {};
-  vm.runInNewContext(source + '\\nglobalThis.__testContent = EBOOK_CONTENT;', context, { filename: 'js/content.js' });
+  vm.runInNewContext(source + '\nglobalThis.__testContent = EBOOK_CONTENT;', context, { filename: 'js/content.js' });
   assert.ok(context.__testContent);
   const chapter = context.__testContent.chapters.find((item) => item.id === 'ch8');
   assert.ok(chapter);
