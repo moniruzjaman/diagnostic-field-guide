@@ -10,13 +10,14 @@
    - navigation fallback: index.html (single-page app)
    ============================================================ */
 
-const VERSION = 'v2.1.8';
+const VERSION = 'v2.1.9';
 const SHELL_CACHE = `pwdfg-shell-${VERSION}`;
 const IMG_CACHE = `pwdfg-img-${VERSION}`;
 
 const SHELL_ASSETS = [
     './',
     './index.html',
+    './diagnosis-quiz.html',
     './dashboard.html',
     './handbook.html',
     './field-diagnosis.html',
