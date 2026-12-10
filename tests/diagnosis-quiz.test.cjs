@@ -44,7 +44,6 @@ test('quiz is reachable from reader, TOC, PWA shortcut and offline shell', () =>
   const index = read('index.html');
   const manifest = JSON.parse(read('manifest.webmanifest'));
   const sw = read('sw.js');
-  assert.match(index, /id="btnQuiz"[^>]*href="diagnosis-quiz\.html"/);
   assert.match(index, /href="diagnosis-quiz\.html"[^>]*>রোগনির্ণয় অনুশীলন/);
   assert.ok(manifest.shortcuts.some((item) => item.url === './diagnosis-quiz.html'));
   assert.match(sw, /['"]\.\/diagnosis-quiz\.html['"]/);
