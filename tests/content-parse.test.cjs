@@ -29,20 +29,18 @@ test('home page book data (js/content.js) parses and evaluates', () => {
   assert.ok(Array.isArray(__EBOOK_TOC) && __EBOOK_TOC.length > 0);
 });
 
-test('ch8 HTML keeps its prose quotes and reference-link markup intact', () => {
-  const { __EBOOK_CONTENT } = loadContent();
+test('Chapter 8 is a concise direct launch to the standalone diagnostic quiz', () => {
+  const { __EBOOK_CONTENT, __EBOOK_TOC } = loadContent();
   const ch8 = __EBOOK_CONTENT.chapters.find((c) => c.id === 'ch8');
   assert.ok(ch8, 'ch8 exists');
-  // bare prose quotes must survive as literal quote characters in the HTML
-  assert.match(ch8.html, /মনে রাখার প্যাটার্ন: "সব কিছু ক্ষরায়/);
-  // double-escaped attribute quotes must parse to real HTML attributes
-  assert.match(ch8.html, /<h3 class="symptom-h" id="s-process">/);
-  assert.match(ch8.html, /<a href="https:\/\/rice-diseases\.irri\.org\/contents"/);
-  // no leftover JS escape artefacts in the rendered HTML
-  assert.doesNotMatch(ch8.html, /\\"/);
-  assert.doesNotMatch(ch8.html, /\\n/);
+  assert.equal(ch8.title, 'রোগনির্ণয় অনুশীলন');
+  assert.match(ch8.html, /href="diagnosis-quiz\.html"/);
+  assert.match(ch8.html, /রোগনির্ণয় অনুশীলন শুরু করুন/);
+  assert.doesNotMatch(ch8.html, /বইয়ের ইতিহাস|ছবির সংখ্যা|গ্লসারি|রেফারেন্স তালিকা/);
+  const toc = __EBOOK_TOC.find((item) => item.id === 'ch8');
+  assert.equal(toc.title, 'রোগনির্ণয় অনুশীলন');
+  assert.ok(__EBOOK_CONTENT.chapters.some((c) => c.id === 'ch9'), 'Chapter 9 remains intact');
 });
-
 test('home drawer button is present and wired to open the TOC drawer', () => {
   const html = read('index.html');
   const reader = read('js/reader.js');
